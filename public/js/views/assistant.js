@@ -11,7 +11,7 @@ import { refreshShellCounts } from '../app.js';
 import { openGuided, openRollcall } from './capture.js';
 
 // A draft card takes the colour of the section its record belongs to.
-const SEC_BY_TYPE = { attendance: 'register', marks: 'marks', achievement: 'diary', note: 'students', lesson: 'lessons' };
+const SEC_BY_TYPE = { attendance: 'register', marks: 'marks', achievement: 'diary', note: 'students', lesson: 'lessons', remark: 'students' };
 const MODES = ['auto', 'attendance', 'marks', 'diary', 'debrief'];
 
 // Conversation survives navigation between pages.
@@ -279,6 +279,10 @@ function ticket(d) {
     body = `<div class="quote">${esc(s.text)}</div>
       <div class="tags"><span class="chip brand">${esc(t(`area.${s.area}`))}</span>
         ${s.rolls.map((r) => `<span class="chip">${esc(t('common.roll'))} ${r}</span>`).join('')}</div>`;
+  } else if (d.type === 'remark') {
+    body = `<div class="quote">${esc(s.text)}</div>
+      <div class="tags"><span class="chip brand">${esc(s.term)}</span><span class="chip">${esc(t('common.roll'))} ${s.roll}</span></div>
+      ${s.replaces_existing ? `<div class="note">${esc(t('ticket.remarkReplaces'))}</div>` : ''}`;
   } else if (d.type === 'lesson') {
     body = `<div class="quote">${esc(s.topic)}</div>
       <div class="tags">${s.subject ? `<span class="chip brand">${esc(s.subject)}</span>` : ''}
@@ -313,6 +317,7 @@ function ticketTitle(d) {
   if (d.type === 'marks') return `${s.test_name} · ${s.subject} · ${t('common.class')} ${s.class_name} · ${t('common.outOf', { max: s.max_marks })}`;
   if (d.type === 'note') return `${t('type.note')} · ${t('common.class')} ${s.class_name}`;
   if (d.type === 'lesson') return `${t('type.lesson')} · ${t('common.class')} ${s.class_name}`;
+  if (d.type === 'remark') return `${t('type.remark')} · ${t('common.class')} ${s.class_name} · ${t('common.roll')} ${s.roll}`;
   return t('type.achievement');
 }
 

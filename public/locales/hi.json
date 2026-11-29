@@ -523,5 +523,8 @@
   ],
   "reports.meals": "मध्याह्न भोजन रजिस्टर",
   "reports.mealsSub": "PM पोषण: हाज़िरी से हर दिन और कक्षा का भोजन",
-  "common.updating": "ClassVoice का नया संस्करण लोड हो रहा है…"
+  "common.updating": "ClassVoice का नया संस्करण लोड हो रहा है…",
+  "type.remark": "रिपोर्ट कार्ड टिप्पणी",
+  "ticket.remarkReplaces": "यह इस सत्र की पहले से सेव टिप्पणी को बदल देगा।",
+  "settings.term": "वर्तमान सत्र"
 }

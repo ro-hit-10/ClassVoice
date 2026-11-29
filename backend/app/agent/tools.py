@@ -14,6 +14,7 @@ import json
 import re
 from datetime import date as Date
 from datetime import datetime, timedelta
+from difflib import SequenceMatcher
 from typing import Annotated, Literal
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
@@ -239,10 +240,12 @@ async def draft_marks(
     max_marks: float | None = None,
     date: str | None = None,
     append: bool = False,
+    new_test: bool = False,
 ) -> Command | str:
     """Prepare marks for a test for the teacher to confirm. `subject` must be a subject name or one of its
     other names from list_subjects_and_tests. Give max_marks for a new test. Set append=true when the teacher
-    continues dictating marks for the same test that is already waiting for confirmation."""
+    continues dictating marks for the same test that is already waiting for confirmation. Set new_test=true
+    only after checking that the test is not one of the class's existing tests for this subject."""
     cls, err = await _class_or_error(class_name)
     if err:
         return err
@@ -250,6 +253,18 @@ async def draft_marks(
     if err:
         return err
     existing_test = await repo.find_assessment(cls["id"], subj["id"], test_name)
+    if not existing_test and not new_test and not append:
+        # The same test is often named differently ("घटक चाचणी 1" / "Unit Test 1"): let the agent decide.
+        same_subject = [a for a in await repo.list_assessments(cls["id"]) if a["subject"] == subj["name"]]
+        if same_subject:
+            return _json({
+                "error": f"No test called '{test_name}' exists for {cls['name']} {subj['name']}.",
+                "existing_tests": [{"test_name": a["name"], "max_marks": a["max_marks"], "date": a["held_on"],
+                                    "marks_entered": a["entries"]} for a in same_subject[:10]],
+                "next": "If the teacher means one of these (it may have been said in another language or another way), "
+                        "call draft_marks again with that exact test_name. If it really is a different test, call again "
+                        "with new_test=true.",
+            })
     key = f"marks:{cls['id']}:{subj['id']}:{' '.join(test_name.split()).casefold()}"
 
     previous, carried_max = [], None
@@ -313,12 +328,29 @@ async def draft_achievement(
     class_name: str | None = None,
     students_count: int | None = None,
     replaces_draft_id: str | None = None,
+    allow_duplicate: bool = False,
 ) -> Command | str:
     """Prepare an entry for the teacher's yearly activity and achievement record. `text` is one clean, formal
     line in the teacher's language that keeps every fact and number they said. To correct a waiting entry,
-    pass its draft id as replaces_draft_id."""
+    pass its draft id as replaces_draft_id. If the same entry is already saved, you are told; set
+    allow_duplicate=true only when the teacher confirms it is a separate event."""
     cls = await repo.find_class(class_name) if class_name else None
-    summary = {"text": text.strip(), "date": _resolve_date(date), "category": category,
+    day = _resolve_date(date)
+    if not allow_duplicate:
+        # Near-identical wording (punctuation and case ignored) within 30 days is probably the same entry.
+        def words(s: str) -> str:
+            return " ".join(re.sub(r"[^\w]+", " ", s.casefold()).split())
+        same = words(text)
+        start = (Date.fromisoformat(day) - timedelta(days=30)).isoformat()
+        for entry in await repo.list_achievements(start, None, 200):
+            if SequenceMatcher(None, words(entry["text"]), same).ratio() >= 0.9:
+                return _json({
+                    "error": "This entry is already in the yearly record.",
+                    "existing_entry": {"date": entry["date"], "text": entry["text"], "class": entry["class_name"]},
+                    "next": "Tell the teacher it is already saved. Only if they say it is a separate event, call again "
+                            "with allow_duplicate=true.",
+                })
+    summary = {"text": text.strip(), "date": day, "category": category,
                "class_name": cls["name"] if cls else None, "students_count": students_count}
     draft = await repo.create_draft(
         session_id=_session(config), type="achievement", transcript=_last_human_text(state), summary=summary,
@@ -403,6 +435,44 @@ async def draft_lesson(
                  "units_completed": units, "date": summary["date"]},
     )
     return _draft_command(tool_call_id, draft, summary)
+
+
+@tool
+async def draft_report_card_remark(
+    class_name: str,
+    roll: int,
+    remark: str,
+    tool_call_id: Annotated[str, InjectedToolCallId],
+    state: Annotated[dict, InjectedState],
+    config: RunnableConfig,
+    term: str | None = None,
+) -> Command | str:
+    """Prepare the report-card (Holistic Progress Card) remark for one student and term, when the teacher asks
+    for a report-card remark. Write `remark` yourself as it would be printed on the card: 1 to 3 warm, formal,
+    complete sentences about the student, without the student's name (style example, for a different child:
+    "Reads fluently and readily helps classmates during group work. Should keep practising neat handwriting.").
+    Use only what the teacher said or the profile shows; never add facts. Never copy the spoken words as-is. Use
+    the teacher's language in its proper script: English for English or Hinglish speech, Devanagari for Hindi or
+    Marathi. Build it from what they said (get_student_profile can add context). It replaces any remark already saved
+    for that term. Leave `term` empty to use the school's current term; set it only if the teacher names a term.
+    For an observation that is not meant for the report card, use draft_student_note instead."""
+    cls, err = await _class_or_error(class_name)
+    if err:
+        return err
+    try:
+        student = await repo.get_student(cls["id"], roll)
+    except repo.AppError as exc:
+        return _json({"error": exc.message})
+    term = " ".join((term or "").split()) or (await repo.get_settings()).get("current_term") or "Term 1"
+    existing = next((r["text"] for r in await repo.list_remarks(cls["id"], term) if r["roll_no"] == roll), None)
+    summary = {"class_name": cls["name"], "roll": roll, "name": student["name"], "term": term, "text": remark.strip(),
+               "replaces_existing": bool(existing), "date": today()}
+    draft = await repo.create_draft(
+        session_id=_session(config), type="remark", transcript=_last_human_text(state), summary=summary,
+        dedupe_key=f"remark:{student['id']}:{term.casefold()}",
+        payload={"class_id": cls["id"], "student_id": student["id"], "term": term, "text": summary["text"]},
+    )
+    return _draft_command(tool_call_id, draft, {k: v for k, v in summary.items() if k != "name"})
 
 
 # ---------------------------------------------------------------- decisions
@@ -648,7 +718,7 @@ TOOLS = [
     # look-ups
     list_classes, get_class_roster, list_subjects_and_tests,
     # drafts of official records (saved only after the teacher confirms)
-    draft_attendance, draft_marks, draft_achievement, draft_student_note, draft_lesson,
+    draft_attendance, draft_marks, draft_achievement, draft_student_note, draft_lesson, draft_report_card_remark,
     confirm_pending_draft, cancel_pending_draft,
     # questions and insight
     query_records, find_students_needing_attention, get_student_profile, get_class_overview,

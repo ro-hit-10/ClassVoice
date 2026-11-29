@@ -7,7 +7,7 @@ import { $, esc, icon, store, fmtDate, classPills, emptyState, emptyVoice, pageH
   toast, docCard, wireDocCards } from '../ui.js';
 import { reasonText } from './assistant.js';
 
-const st = { classId: null, tab: 'attention', term: 'Term 1', rows: [] };
+const st = { classId: null, tab: 'attention', term: null, rows: [] };
 const LANGS = [['en-IN', 'English'], ['hi-IN', 'हिंदी'], ['mr-IN', 'मराठी']];
 const ready = () => Boolean(store.status?.assistant?.ready);
 
@@ -66,7 +66,13 @@ async function draw() {
 }
 
 async function drawRemarks(body) {
-  const rows = await api.get(`/api/remarks?class_id=${st.classId}&term=${encodeURIComponent(st.term)}`);
+  st.term ||= store.settings.current_term || 'Term 1';
+  const [rows, notes] = await Promise.all([
+    api.get(`/api/remarks?class_id=${st.classId}&term=${encodeURIComponent(st.term)}`),
+    api.get(`/api/notes?class_id=${st.classId}`),
+  ]);
+  const notesBy = {};
+  notes.forEach((n) => { (notesBy[n.roll_no] ||= []).push(n); });
   body.innerHTML = `
     <div class="card">
       <div class="card-head" style="flex-wrap:wrap">
@@ -79,7 +85,8 @@ async function drawRemarks(body) {
       </div>
       <div class="remarks-list" id="remarksList">${rows.map((r) => `
         <label class="remark-row"><span class="roll-badge">${r.roll_no}</span>
-          <span class="remark-name">${esc(r.name || '')}</span>
+          <span class="remark-name">${esc(r.name || '')}
+            ${(notesBy[r.roll_no] || []).slice(0, 3).map((n) => `<small class="remark-note" title="${esc(fmtDate(n.date))}">${esc(t(`area.${n.area}`))}: ${esc(n.text)}</small>`).join('')}</span>
           <textarea data-roll="${r.roll_no}" rows="2" placeholder="${esc(t('students.remarkPh'))}">${esc(r.text || '')}</textarea></label>`).join('')}</div>
       <div class="dialog-actions" style="margin-top:14px">
         <a class="btn secondary" href="/api/export/remarks?class_id=${st.classId}&term=${encodeURIComponent(st.term)}&format=xlsx">${icon('reports')}Excel</a>

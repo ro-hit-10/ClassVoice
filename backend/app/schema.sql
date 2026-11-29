@@ -120,7 +120,7 @@ ALTER TABLE students ADD COLUMN IF NOT EXISTS support_needs TEXT;
 ALTER TABLE drafts ADD COLUMN IF NOT EXISTS dedupe_key TEXT;
 ALTER TABLE drafts DROP CONSTRAINT IF EXISTS drafts_type_check;
 ALTER TABLE drafts ADD CONSTRAINT drafts_type_check
-  CHECK (type IN ('attendance', 'marks', 'achievement', 'note', 'lesson'));
+  CHECK (type IN ('attendance', 'marks', 'achievement', 'note', 'lesson', 'remark'));
 
 -- Spoken observations about students; they feed report-card remarks.
 CREATE TABLE IF NOT EXISTS student_notes (

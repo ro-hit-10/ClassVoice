@@ -31,7 +31,8 @@ from .tools import TOOLS, merge_cards, merge_pending, pending_list, today
 
 PROMPT = (Path(__file__).parent / "prompts" / "system.md").read_text(encoding="utf-8")
 LANGUAGE_NAMES = {"en-IN": "English", "hi-IN": "Hindi", "mr-IN": "Marathi"}
-SUMMARY_SKIP = {"all_rolls", "entries", "absent_students"}
+# Never put student names (or long lists) into the prompt; names stay on the server.
+SUMMARY_SKIP = {"all_rolls", "entries", "absent_students", "name"}
 
 
 def last_value(_old, new):
@@ -73,6 +74,7 @@ async def system_prompt(state: AgentState) -> str:
         languages=", ".join(f"{code} ({LANGUAGE_NAMES.get(code, code)})" for code in settings.languages),
         language_hint=f"{hint} ({LANGUAGE_NAMES.get(hint, hint)})" if hint else "not available",
         mode=state.get("mode") or "auto",
+        current_term=profile.get("current_term") or "Term 1",
         pending=waiting or "none",
     )
 

@@ -1,6 +1,6 @@
 // Offline support: app shell is cached; GET API calls fall back to the last
 // cached response when the network is down. Writes are queued by the app.
-const VERSION = 'classvoice-v10';
+const VERSION = 'classvoice-v12';
 const SHELL = [
   '/', '/index.html', '/css/app.css', '/css/features.css', '/js/app.js', '/js/api.js', '/js/i18n.js', '/js/voice.js', '/js/offline.js', '/js/ui.js',
   '/js/views/assistant.js', '/js/views/register.js', '/js/views/marks.js', '/js/views/diary.js',

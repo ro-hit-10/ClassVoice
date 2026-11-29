@@ -523,5 +523,8 @@
   ],
   "reports.meals": "पोषण आहार रजिस्टर",
   "reports.mealsSub": "PM पोषण: हजेरीवरून दररोज व वर्गनिहाय आहार",
-  "common.updating": "ClassVoice ची नवी आवृत्ती लोड होत आहे…"
+  "common.updating": "ClassVoice ची नवी आवृत्ती लोड होत आहे…",
+  "type.remark": "प्रगतीपत्रक शेरा",
+  "ticket.remarkReplaces": "हे या सत्रासाठी आधी जतन केलेला शेरा बदलेल.",
+  "settings.term": "चालू सत्र"
 }

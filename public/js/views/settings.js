@@ -22,6 +22,7 @@ export async function render(root) {
           <div class="form-row">
             <label class="field">${esc(t('settings.udise'))}<input name="udise_code" value="${esc(s.udise_code || '')}"></label>
             <label class="field">${esc(t('settings.year'))}<input name="academic_year" value="${esc(s.academic_year || '')}"></label>
+            <label class="field">${esc(t('settings.term'))}<input name="current_term" value="${esc(s.current_term || 'Term 1')}"></label>
           </div>
         </div>
       </div>
@@ -61,7 +62,7 @@ export async function render(root) {
   $('#settingsForm').onsubmit = async (e) => {
     e.preventDefault();
     const f = e.target;
-    const values = Object.fromEntries(['teacher_name', 'school_name', 'udise_code', 'academic_year', 'ui_language'].map((k) => [k, f.elements[k].value]));
+    const values = Object.fromEntries(['teacher_name', 'school_name', 'udise_code', 'academic_year', 'current_term', 'ui_language'].map((k) => [k, f.elements[k].value]));
     try {
       store.settings = await api.put('/api/settings', values);
       prefs.uiLang = values.ui_language.slice(0, 2);

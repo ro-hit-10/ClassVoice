@@ -7,6 +7,9 @@ from . import db
 from .db import jsonb
 
 
+PORTAL_TYPES = {"attendance", "marks", "achievement", "lesson", "remark"}  # "note" never leaves the school
+
+
 class AppError(Exception):
     def __init__(self, status: int, message: str, code: str | None = None):
         super().__init__(message)
@@ -280,6 +283,12 @@ async def commit_draft(draft_id: str) -> dict:
                     "INSERT INTO student_notes (student_id, date, text, area, draft_id) VALUES (%s, %s, %s, %s, %s)",
                     (student_id, p["date"], p["text"], p["area"], draft_id),
                 )
+        elif draft["type"] == "remark":
+            await conn.execute(
+                """INSERT INTO remarks (student_id, term, text) VALUES (%s, %s, %s)
+                   ON CONFLICT (student_id, term) DO UPDATE SET text = EXCLUDED.text, updated_at = now()""",
+                (p["student_id"], p["term"], p["text"]),
+            )
         elif draft["type"] == "lesson":
             await conn.execute(
                 """INSERT INTO lessons (class_id, subject_id, date, topic, units_completed, draft_id)
@@ -291,10 +300,12 @@ async def commit_draft(draft_id: str) -> dict:
             "UPDATE drafts SET status = 'committed', decided_at = now(), payload = %s WHERE id = %s RETURNING *",
             (jsonb(p), draft_id),
         )).fetchone()
-        await conn.execute(
-            "INSERT INTO sync_queue (draft_id, type, payload) VALUES (%s, %s, %s)",
-            (draft_id, draft["type"], jsonb({**p, "summary": draft["summary"]})),
-        )
+        # Official records go to the school portal; private observations about a child stay here.
+        if draft["type"] in PORTAL_TYPES:
+            await conn.execute(
+                "INSERT INTO sync_queue (draft_id, type, payload) VALUES (%s, %s, %s)",
+                (draft_id, draft["type"], jsonb({**p, "summary": draft["summary"]})),
+            )
         return updated
 
 

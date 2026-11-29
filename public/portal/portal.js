@@ -7,13 +7,20 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const queue = [];
 let playing = false;
 
-const TITLES = { attendance: 'Daily Student Attendance', marks: 'Assessment Marks Entry', achievement: 'Teacher Activity Record' };
+const TITLES = {
+  attendance: 'Daily Student Attendance', marks: 'Assessment Marks Entry', achievement: 'Teacher Activity Record',
+  lesson: 'Teacher Daily Diary (Lesson Log)', remark: 'Holistic Progress Card - Teacher Remark',
+};
+// The long last field of these forms spans the full width.
+const WIDE_LAST = new Set(['achievement', 'lesson', 'remark']);
 
 function label(rec) {
   const p = rec.payload;
   const s = p.summary || {};
   if (rec.type === 'attendance') return `Attendance · ${s.class_name} · ${p.date}`;
   if (rec.type === 'marks') return `Marks · ${s.class_name} · ${s.subject} · ${p.test_name}`;
+  if (rec.type === 'lesson') return `Lesson log · ${s.class_name} · ${p.date}`;
+  if (rec.type === 'remark') return `Report card · ${s.class_name} · Roll ${s.roll} · ${p.term}`;
   return `Activity · ${p.date}`;
 }
 
@@ -63,12 +70,17 @@ async function render(rec, speed) {
   } else if (rec.type === 'marks') {
     fields = [['Class', s.class_name], ['Subject', s.subject], ['Assessment', p.test_name], ['Maximum marks', p.max_marks], ['Date', p.date]];
     body = `<table><tr><th>Roll No</th><th>Marks obtained</th></tr>${p.entries.map((e) => `<tr class="pending" data-roll="${e.roll_no}"><td>${e.roll_no}</td><td></td></tr>`).join('')}</table>`;
+  } else if (rec.type === 'lesson') {
+    fields = [['Class', s.class_name], ['Subject', s.subject || '-'], ['Date', p.date],
+      ['Chapters completed', (s.chapters_completed || []).join(', ') || '-'], ['Topic taught', p.topic]];
+  } else if (rec.type === 'remark') {
+    fields = [['Class', s.class_name], ['Roll No', s.roll], ['Term', p.term], ['Teacher remark', p.text]];
   } else {
     fields = [['Date', p.date], ['Category', p.category], ['Class', p.class_name || '-'], ['Students involved', p.students_count ?? '-'], ['Description', p.text]];
   }
-  stage.innerHTML = `<h2 class="form-title">${esc(TITLES[rec.type])}</h2>
+  stage.innerHTML = `<h2 class="form-title">${esc(TITLES[rec.type] || 'Record')}</h2>
     <p class="form-sub">Source: ClassVoice voice entry · Ref ${esc(String(rec.source_ref).slice(0, 8))}</p>
-    <div class="fields">${fields.map(([l], i) => field(l, rec.type === 'achievement' && i === fields.length - 1)).join('')}</div>
+    <div class="fields">${fields.map(([l], i) => field(l, WIDE_LAST.has(rec.type) && i === fields.length - 1)).join('')}</div>
     ${body}
     <div class="submit"><button type="button">Submit</button><span class="status"></span></div>`;
 

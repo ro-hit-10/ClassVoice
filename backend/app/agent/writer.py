@@ -191,7 +191,8 @@ async def parent_message(class_id: int, roll: int, purpose: str, language: str |
     code, lang_name = _lang(language)
     p = await insights.student_profile(class_id, roll, today)
     s = p["student"]
-    facts = {**await _profile(), "class": s["class_name"], "roll": roll, "student_name": s["name"],
+    facts = {**await _profile(), "class": s["class_name"], "roll": roll,
+             "student_name": s["name"] if settings.agent_share_student_names else None,
              "purpose": purpose, "attendance": p["attendance"], "recent_marks": p["marks"][:4], "recent_notes": p["notes"][:4]}
     out = await _ask(ParentMessage, (
         f"Write a short WhatsApp message from the teacher to a student's parent in {lang_name}, about the purpose given. "

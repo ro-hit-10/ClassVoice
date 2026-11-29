@@ -58,7 +58,7 @@ async def dashboard():
 
 
 # ---------- settings ----------
-SETTING_KEYS = ("teacher_name", "school_name", "udise_code", "academic_year", "ui_language")
+SETTING_KEYS = ("teacher_name", "school_name", "udise_code", "academic_year", "current_term", "ui_language")
 
 
 @router.get("/settings")

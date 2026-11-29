@@ -523,5 +523,8 @@
   ],
   "reports.meals": "Mid-day meal register",
   "reports.mealsSub": "PM POSHAN: meals per day and class, from attendance",
-  "common.updating": "Updating ClassVoice to the latest version…"
+  "common.updating": "Updating ClassVoice to the latest version…",
+  "type.remark": "Report-card remark",
+  "ticket.remarkReplaces": "This replaces the remark already saved for this term.",
+  "settings.term": "Current term"
 }
