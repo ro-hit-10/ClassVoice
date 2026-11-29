@@ -60,10 +60,15 @@ All settings are listed in [.env.example](.env.example).
 
 ## Architecture
 
+![ClassVoice architecture](docs/architecture.png)
+
+The browser talks only to the ClassVoice server; the server calls Sarvam (speech) and Gemini (agent), so API keys never reach the device.
+
 ```
-Browser (PWA)  --voice-->  Sarvam STT  --text-->  FastAPI  -->  LangGraph agent  -->  Postgres
-   ^                                                                 |
-   +---------------- spoken read-back (Sarvam TTS) <------- reply ---+--> sync queue --> school portal
+Teacher speaks -> browser records -> FastAPI -> Sarvam speech-to-text (text + language)
+  -> LangGraph agent (Gemini + tools, validated against Postgres) -> draft + spoken read-back (Sarvam TTS)
+  -> teacher says "haan / yes" -> saved to Postgres -> sync worker -> school portal
+                                                   -> insights, reports, Excel/CSV exports
 ```
 
 **Backend:** Python 3.12, FastAPI, LangGraph, LangChain (`langchain-google-genai`), psycopg 3, PostgreSQL.
