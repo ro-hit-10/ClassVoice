@@ -15,3 +15,6 @@ __pycache__/
 # hackathon brief (not part of the product)
 build_rule.txt
 problem_statement.txt
+
+# demo props (not part of the app)
+demo/

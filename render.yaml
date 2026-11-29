@@ -1,10 +1,13 @@
 # One-click deploy on Render (https://render.com): New + > Blueprint > pick this repo.
 # Gives a public HTTPS link (HTTPS is required for the microphone).
+# You are asked for GEMINI_API_KEY and SARVAM_API_KEY during setup; the app also
+# starts without them and shows "key not set" for voice features.
 services:
   - type: web
     name: classvoice
     runtime: docker
     plan: free
+    region: singapore          # closest Render region to India
     healthCheckPath: /healthz
     envVars:
       - key: DATABASE_URL
@@ -13,13 +16,20 @@ services:
           property: connectionString
       - key: APP_TIMEZONE
         value: Asia/Kolkata
+      - key: SEED_DEMO_DATA
+        value: "true"
       - key: GEMINI_API_KEY
         sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
       - key: SARVAM_API_KEY
         sync: false
+      - key: SARVAM_TIMEOUT_SECONDS
+        value: "45"
       - key: PORTAL_API_TOKEN
         generateValue: true
 
 databases:
   - name: classvoice-db
     plan: free
+    region: singapore
