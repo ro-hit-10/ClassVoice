@@ -68,6 +68,7 @@ class Briefing(BaseModel):
 
 async def briefing(language: str | None, today: str, hour: int, refresh: bool = False) -> dict:
     code, lang_name = _lang(language)
+    _get_model()  # same "key not set" answer as every other AI feature, even if a briefing was cached earlier
     if not refresh:
         cached = await repo.find_briefing(today, code)
         if cached:
