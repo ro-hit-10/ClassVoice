@@ -62,78 +62,6 @@ All settings are listed in [.env.example](.env.example).
 
 ![ClassVoice architecture](docs/architecture.png)
 
-The browser talks only to the ClassVoice server; the server calls Sarvam (speech) and Gemini (agent), so API keys never reach the device.
-
-```
-Teacher speaks -> browser records -> FastAPI -> Sarvam speech-to-text (text + language)
-  -> LangGraph agent (Gemini + tools, validated against Postgres) -> draft + spoken read-back (Sarvam TTS)
-  -> teacher says "haan / yes" -> saved to Postgres -> sync worker -> school portal
-                                                   -> insights, reports, Excel/CSV exports
-```
-
-**Backend:** Python 3.12, FastAPI, LangGraph, LangChain (`langchain-google-genai`), psycopg 3, PostgreSQL.
-
-### The agent (LangGraph)
-
-[backend/app/agent/graph.py](backend/app/agent/graph.py)
-
-```
-START -> agent --tool calls--> tools --> agent ... --> reply_to_teacher --> finish
-                                                                            |
-                         END <-- no draft waiting -------------------------+
-                         human_review <-- draft waiting: interrupt() until the teacher answers --> agent
-```
-
-| Part | Implementation |
-|---|---|
-| Brain | LangChain chat model (Gemini) with tools bound, `tool_choice="any"`: every step is a tool call and every turn ends with `reply_to_teacher` |
-| Tools (18) | [backend/app/agent/tools.py](backend/app/agent/tools.py). Look-ups: `list_classes`, `get_class_roster`, `list_subjects_and_tests`. Drafts of official records: `draft_attendance`, `draft_marks`, `draft_achievement`, `draft_student_note`, `draft_lesson`, `confirm_pending_draft`, `cancel_pending_draft`. Insight: `query_records`, `find_students_needing_attention`, `get_student_profile`, `get_class_overview`. Actions: `prepare_parent_message`, `share_document`, `add_reminder`. Answer: `reply_to_teacher` |
-| Memory | LangGraph `AsyncPostgresSaver` checkpointer: one thread per teacher session, survives restarts |
-| Human in the loop | Prepared drafts (several can wait at once) pause the graph with `interrupt()`. Nothing is written to the records until the teacher answers and the agent calls `confirm_pending_draft`, which also checks that the teacher spoke after the read-back |
-| Writer | [backend/app/agent/writer.py](backend/app/agent/writer.py): one structured model call per button (briefing, report-card remarks, reading a circular from a photo/PDF, parent message, weekly report, handover), over facts gathered from the database |
-| Prompt | [backend/app/agent/prompts/system.md](backend/app/agent/prompts/system.md), filled with live context (date, classes, waiting draft, detected language) |
-
-**No rule-based parsing.** The agent interprets everything the teacher says: languages, number
-words, Devanagari digits, relative dates, misheard words, spoken class names, yes/no and corrections.
-Tools accept only exact values and validate them against the database (does the roll exist, are the
-marks within the maximum). When a value is wrong, the tool returns the valid options and the agent corrects itself.
-
-**Nothing hard-coded.** Classes, roll lists, subjects (with the names teachers use for them),
-tests and maximum marks are data, managed in the app. Model, provider, languages and integrations
-are environment variables.
-
-**Privacy.** Students are stored as roll numbers with optional names. Names are not sent to the
-AI provider unless `AGENT_SHARE_STUDENT_NAMES=true`.
-
-**Portal.** Confirmed records go to a Postgres-backed sync queue and are pushed to `PORTAL_SYNC_URL`
-with retries. Until official access is granted, this is the bundled demo portal, which shows each form
-filling itself. CSV and Excel exports cover portals that only accept uploads.
-
-**Offline.** The web app is an installable PWA. Without internet, entries are queued on the device and
-processed when the connection returns.
-
-## Project layout
-
-```
-backend/
-  app/
-    main.py            FastAPI app, startup, static files
-    config.py          settings from environment variables
-    db.py, schema.sql  Postgres pool and schema
-    repo.py            data access, transactional commit of confirmed drafts
-    routes.py          REST API (records, drafts, speech, exports)
-    features.py        REST API (insights, students, syllabus, remarks, documents, circulars, reminders)
-    insights.py        needs-attention, profiles, syllabus progress, meals, time saved
-    agent/             LangGraph graph, tools, service, writer, system prompt
-    speech/sarvam.py   Sarvam speech-to-text and text-to-speech
-    exports.py         CSV / Excel
-    sync.py, portal.py portal sync worker and demo portal API
-  run.py               local dev launcher
-  tests/agent_e2e.py   end-to-end conversation test
-  requirements.txt
-public/                web app (PWA) and demo portal UI
-```
-
 ## Local development (without Docker for the backend)
 
 ```bash
@@ -146,21 +74,3 @@ python backend/run.py
 ```
 
 API docs: http://localhost:3000/api/docs
-
-## Test
-
-The agent test talks to the real model, spaced out to stay within free-tier limits:
-
-```bash
-python backend/tests/agent_e2e.py http://localhost:3000 20
-```
-
-## Deploy
-
-Microphone access needs **HTTPS**. On [Render](https://render.com): *New → Blueprint* → select this repo;
-[render.yaml](render.yaml) creates the web service and a Postgres database. Add `GEMINI_API_KEY`
-and `SARVAM_API_KEY` in the dashboard.
-
-The live demo at **https://classvoice-v0g6.onrender.com** is deployed this way (Singapore region, the closest
-Render region to India). A production deployment for schools should run in India (for example AWS Mumbai,
-Azure Central India or NIC MeghRaj) to keep student data in the country; the same Docker image runs there unchanged.
