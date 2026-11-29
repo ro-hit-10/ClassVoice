@@ -2,6 +2,11 @@
 
 **Speak once. The register fills itself.**
 
+**Live app: https://classvoice-v0g6.onrender.com** · Demo school portal: https://classvoice-v0g6.onrender.com/portal
+
+> Hosted on Render's free plan: if the app has been idle, the first visit takes about a minute to wake up.
+> Allow the microphone when the browser asks (Chrome or Edge recommended).
+
 ClassVoice is a voice-first record keeper for Indian school teachers. A teacher says
 *"Class 6B, roll 4 aur 11 absent"* in class, hears the read-back, says *"haan"*, and the
 attendance is saved and sent to the school portal. The same works for test marks and the
@@ -150,3 +155,7 @@ python backend/tests/agent_e2e.py http://localhost:3000 20
 Microphone access needs **HTTPS**. On [Render](https://render.com): *New → Blueprint* → select this repo;
 [render.yaml](render.yaml) creates the web service and a Postgres database. Add `GEMINI_API_KEY`
 and `SARVAM_API_KEY` in the dashboard.
+
+The live demo at **https://classvoice-v0g6.onrender.com** is deployed this way (Singapore region, the closest
+Render region to India). A production deployment for schools should run in India (for example AWS Mumbai,
+Azure Central India or NIC MeghRaj) to keep student data in the country; the same Docker image runs there unchanged.
