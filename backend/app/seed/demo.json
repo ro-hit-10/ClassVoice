@@ -1,0 +1,234 @@
+{
+  "settings": {
+    "teacher_name": "Demo Teacher",
+    "school_name": "Zilla Parishad Primary School, Demo",
+    "udise_code": "27000000000",
+    "academic_year": "2026-27",
+    "ui_language": "en-IN"
+  },
+  "subjects": [
+    {
+      "name": "Mathematics",
+      "aliases": [
+        "maths",
+        "math",
+        "ganit",
+        "गणित",
+        "गणित विषय"
+      ]
+    },
+    {
+      "name": "Science",
+      "aliases": [
+        "vigyan",
+        "विज्ञान",
+        "general science"
+      ]
+    },
+    {
+      "name": "English",
+      "aliases": [
+        "angrezi",
+        "अंग्रेजी",
+        "इंग्रजी"
+      ]
+    },
+    {
+      "name": "Hindi",
+      "aliases": [
+        "हिंदी",
+        "हिन्दी"
+      ]
+    },
+    {
+      "name": "Marathi",
+      "aliases": [
+        "मराठी"
+      ]
+    },
+    {
+      "name": "Social Science",
+      "aliases": [
+        "sst",
+        "social studies",
+        "samajik vigyan",
+        "सामाजिक विज्ञान",
+        "इतिहास भूगोल"
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "6B",
+      "students": [
+        "Aarav Patil",
+        "Aditi Jadhav",
+        "Akash Shinde",
+        "Ananya Pawar",
+        "Arjun More",
+        "Bhakti Kale",
+        "Chetan Gaikwad",
+        "Diya Kulkarni",
+        "Gaurav Deshmukh",
+        "Isha Chavan",
+        "Jay Bhosale",
+        "Kavya Salunkhe",
+        "Krishna Mane",
+        "Lakshmi Sawant",
+        "Manas Thorat",
+        "Neha Lokhande",
+        "Om Kadam",
+        "Pooja Nikam",
+        "Pranav Mali",
+        "Riya Shelke",
+        "Rohan Wagh",
+        "Sakshi Ghorpade",
+        "Sahil Jagtap",
+        "Sanika Dhumal",
+        "Shivam Yadav",
+        "Shreya Kamble",
+        "Siddharth Gavde",
+        "Sneha Bhise",
+        "Soham Pandit",
+        "Swara Joshi",
+        "Tanvi Rane",
+        "Tejas Sonawane",
+        "Uday Kharat",
+        "Vaishnavi Awate",
+        "Vedant Mhatre",
+        "Vidya Kokate",
+        "Yash Raut",
+        "Yogita Bansode",
+        "Zoya Shaikh",
+        "Kunal Gholap"
+      ]
+    },
+    {
+      "name": "8A",
+      "students": [
+        "Abhishek Pingle",
+        "Anjali Sathe",
+        "Atharva Bhagat",
+        "Bhavana Kumbhar",
+        "Darshan Lad",
+        "Gauri Waghmare",
+        "Harsh Darekar",
+        "Jui Karande",
+        "Kartik Avhad",
+        "Madhuri Tupe",
+        "Mayur Shirke",
+        "Nikita Holkar",
+        "Omkar Gore",
+        "Prachi Dalvi",
+        "Prathamesh Kshirsagar",
+        "Rutuja Bagal",
+        "Sagar Pote",
+        "Samruddhi Wable",
+        "Sarthak Bhor",
+        "Shruti Patole",
+        "Tushar Kudale",
+        "Vaibhavi Lande",
+        "Vinay Zende",
+        "Aishwarya Jori",
+        "Ganesh Hande",
+        "Komal Parte",
+        "Mahesh Gunjal",
+        "Payal Ambre",
+        "Rahul Chaudhari",
+        "Sayali Ugale",
+        "Suraj Dongre",
+        "Tanaya Katkar",
+        "Vikas Pathare",
+        "Ankita Sule",
+        "Rushikesh Ingle"
+      ]
+    }
+  ],
+  "syllabus": [
+    {
+      "class": "6B",
+      "subject": "Mathematics",
+      "start": "2026-06-15",
+      "target": "2026-12-20",
+      "units": [
+        "Knowing Our Numbers",
+        "Whole Numbers",
+        "Playing with Numbers",
+        "Basic Geometrical Ideas",
+        "Understanding Elementary Shapes",
+        "Integers",
+        "Fractions",
+        "Decimals",
+        "Data Handling",
+        "Mensuration"
+      ]
+    },
+    {
+      "class": "6B",
+      "subject": "Science",
+      "start": "2026-06-15",
+      "target": "2026-12-20",
+      "units": [
+        "Food: Where Does It Come From?",
+        "Components of Food",
+        "Fibre to Fabric",
+        "Sorting Materials into Groups",
+        "Separation of Substances",
+        "Changes Around Us",
+        "Getting to Know Plants",
+        "Body Movements"
+      ]
+    },
+    {
+      "class": "8A",
+      "subject": "Mathematics",
+      "start": "2026-06-15",
+      "target": "2026-12-20",
+      "units": [
+        "Rational Numbers",
+        "Linear Equations in One Variable",
+        "Understanding Quadrilaterals",
+        "Data Handling",
+        "Squares and Square Roots",
+        "Cubes and Cube Roots",
+        "Comparing Quantities",
+        "Algebraic Expressions"
+      ]
+    },
+    {
+      "class": "8A",
+      "subject": "Science",
+      "start": "2026-06-15",
+      "target": "2026-12-20",
+      "units": [
+        "Crop Production and Management",
+        "Microorganisms",
+        "Coal and Petroleum",
+        "Combustion and Flame",
+        "Conservation of Plants and Animals",
+        "Reproduction in Animals",
+        "Force and Pressure",
+        "Friction"
+      ]
+    }
+  ],
+  "history": {
+    "school_days": 18,
+    "absence_rate": 0.06,
+    "chronic_absentees": {
+      "6B": [
+        12,
+        27
+      ],
+      "8A": [
+        9
+      ]
+    },
+    "lessons_done": {
+      "6B|Mathematics": 6,
+      "6B|Science": 4,
+      "8A|Mathematics": 5,
+      "8A|Science": 5
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# misc
+*.log
+.DS_Store
+
+# hackathon brief (not part of the product)
+build_rule.txt
+problem_statement.txt

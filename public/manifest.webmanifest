@@ -1,0 +1,12 @@
+{
+  "name": "ClassVoice",
+  "short_name": "ClassVoice",
+  "description": "Speak attendance, marks and your teaching diary once.",
+  "start_url": "/#speak",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#0f2b26",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

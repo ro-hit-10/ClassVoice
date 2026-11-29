@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo School Portal</title>
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/portal/portal.css">
+</head>
+<body>
+  <div class="banner">DEMO PORTAL - a simulation of a school records system for the ClassVoice prototype. Not an official government website.</div>
+  <header>
+    <div>
+      <h1>School Records Portal <small>(demo)</small></h1>
+      <p>Records arrive here automatically from ClassVoice through the portal API - no retyping.</p>
+    </div>
+    <div class="live-ind"><span class="pulse"></span><span id="conn">Connecting…</span></div>
+  </header>
+  <div class="layout">
+    <aside>
+      <h2>Received entries</h2>
+      <div id="feed"></div>
+      <button id="reset" class="link">Clear demo data</button>
+    </aside>
+    <main>
+      <div id="stage" class="panel empty">
+        <p>Waiting for a confirmed entry from ClassVoice…</p>
+        <p class="hint">Open the app, speak an entry, say "yes" - it appears here and the form fills itself.</p>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/portal/portal.js"></script>
+</body>
+</html>

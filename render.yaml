@@ -1,0 +1,25 @@
+# One-click deploy on Render (https://render.com): New + > Blueprint > pick this repo.
+# Gives a public HTTPS link (HTTPS is required for the microphone).
+services:
+  - type: web
+    name: classvoice
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: classvoice-db
+          property: connectionString
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: PORTAL_API_TOKEN
+        generateValue: true
+
+databases:
+  - name: classvoice-db
+    plan: free

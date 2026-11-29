@@ -1,0 +1,60 @@
+# Start everything with:  docker compose up --build
+# Then open http://localhost:3000
+# Works with no .env file. Copy .env.example to .env to add API keys.
+
+services:
+  app:
+    build: .
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-classvoice}:${POSTGRES_PASSWORD:-classvoice}@db:5432/${POSTGRES_DB:-classvoice}
+      APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Kolkata}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+      SUPPORTED_LANGUAGES: ${SUPPORTED_LANGUAGES:-en-IN,hi-IN,mr-IN}
+      DEFAULT_LANGUAGE: ${DEFAULT_LANGUAGE:-en-IN}
+      UI_LANGUAGE: ${UI_LANGUAGE:-en-IN}
+      BROWSER_STT_LANGUAGE: ${BROWSER_STT_LANGUAGE:-en-IN}
+      LLM_PROVIDER: ${LLM_PROVIDER:-google_genai}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-flash-latest}
+      AGENT_SHARE_STUDENT_NAMES: ${AGENT_SHARE_STUDENT_NAMES:-false}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      SARVAM_STT_MODEL: ${SARVAM_STT_MODEL:-saaras:v4}
+      SARVAM_TTS_MODEL: ${SARVAM_TTS_MODEL:-bulbul:v3}
+      SARVAM_TTS_SPEAKER: ${SARVAM_TTS_SPEAKER:-priya}
+      DEMO_PORTAL_ENABLED: ${DEMO_PORTAL_ENABLED:-true}
+      PORTAL_SYNC_URL: ${PORTAL_SYNC_URL:-}
+      PORTAL_API_TOKEN: ${PORTAL_API_TOKEN:-demo-portal-token}
+      PORTAL_AUTO_SYNC: ${PORTAL_AUTO_SYNC:-true}
+      MEALS_ENABLED: ${MEALS_ENABLED:-true}
+      RISK_CONSECUTIVE_ABSENCES: ${RISK_CONSECUTIVE_ABSENCES:-3}
+      RISK_ATTENDANCE_PERCENT: ${RISK_ATTENDANCE_PERCENT:-75}
+      RISK_MARKS_PERCENT: ${RISK_MARKS_PERCENT:-35}
+      MINUTES_SAVED: ${MINUTES_SAVED:-attendance=5,marks_entry=0.5,achievement=4,note=2,lesson=4,document=15,message=3,circular=10}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-classvoice}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-classvoice}
+      POSTGRES_DB: ${POSTGRES_DB:-classvoice}
+    # Exposed on localhost only, so the backend can also run from the local venv.
+    ports:
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-classvoice} -d ${POSTGRES_DB:-classvoice}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  db-data:
