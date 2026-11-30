@@ -14,6 +14,8 @@ teacher's yearly activity and achievement record, in **English, Hindi, Marathi o
 
 Theme: **Inclusive education**.
 
+![A teacher's day with ClassVoice](docs/user-flow.svg)
+
 ## What a teacher can do
 
 | | |
@@ -74,3 +76,9 @@ python backend/run.py
 ```
 
 API docs: http://localhost:3000/api/docs
+
+## Demo video
+
+[![Watch the ClassVoice demo on YouTube](https://img.youtube.com/vi/RX6uaoHBr8M/hqdefault.jpg)](https://youtu.be/RX6uaoHBr8M)
+
+Watch on YouTube: https://youtu.be/RX6uaoHBr8M

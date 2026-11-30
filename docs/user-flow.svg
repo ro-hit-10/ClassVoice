@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="t d">
+  <title id="t">ClassVoice: a teacher's day</title>
+  <desc id="d">The teacher hears a morning briefing, speaks a record in English, Hindi or Marathi, the AI agent checks it against real records, reads it back, the teacher says yes, and it is saved to the register, the mid-day meal count and the school portal. Through the day: guided entry, roll call, end-of-day debrief, parent messages, report-card remarks and circulars.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", Inter, "Helvetica Neue", Arial, "Nirmala UI", "Noto Sans Devanagari", sans-serif; }
+      .flow { stroke-dasharray: 7 7; animation: dash 1.2s linear infinite; }
+      .loop { stroke-dasharray: 5 6; animation: dash 1.6s linear infinite reverse; }
+      @keyframes dash { to { stroke-dashoffset: -28; } }
+      .pulse { transform-origin: 66px 62px; animation: pulse 2.4s ease-out infinite; }
+      @keyframes pulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.9); opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .flow, .loop, .pulse { animation: none; } }
+    </style>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(80 10) scale(700 260)">
+      <stop offset="0" stop-color="#f4a21d" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#f4a21d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f2b26"/>
+      <stop offset="1" stop-color="#163a33"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#15201d" flood-opacity=".10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9Z" fill="#c27403"/>
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9Z" fill="#d1336b"/>
+    </marker>
+
+    <!-- icons (24px grid, stroke) -->
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0M12 17.5V21M8.5 21h7"/></g></symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.5"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></g></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.6 1.5 3.8 3.8 0 0 1-.5 7.5Z"/><path d="m9.5 13.5 2 2 3.5-3.5"/></g></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="17.5" r="1.2"/></g></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 5v14M15 8.5v7M19 10.5v3"/></g></symbol>
+    <symbol id="i-lesson" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-13c-3.5 0-6.5.5-8.5 2Z"/><path d="M12 6.5v13"/></g></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8L4 20Z"/><path d="M9 9.5c0 2.8 2.7 5.5 5.5 5.5l1-1.3-1.8-.9-.8.8c-1-.4-2.4-1.8-2.8-2.8l.8-.8-.9-1.8-1 .8"/></g></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5 2.5 9Z"/><path d="M6.5 11v4.5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11M21.5 9v5"/></g></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 13.5 6 5.5A1.5 1.5 0 0 1 7.4 4.5h9.2A1.5 1.5 0 0 1 18 5.5l2.5 8v5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5v-5Z"/><path d="M3.5 13.5H8l1.5 2.5h5l1.5-2.5h4.5"/></g></symbol>
+  </defs>
+
+  <!-- page -->
+  <rect width="1200" height="800" rx="28" fill="#f5f3ee"/>
+
+  <!-- header band -->
+  <rect width="1200" height="124" rx="28" fill="url(#band)"/>
+  <rect y="96" width="1200" height="28" fill="#163a33"/>
+  <rect width="1200" height="124" rx="28" fill="url(#glow)"/>
+  <circle class="pulse" cx="66" cy="62" r="26" fill="none" stroke="#f4a21d" stroke-width="2"/>
+  <rect x="40" y="36" width="52" height="52" rx="16" fill="#f4a21d"/>
+  <use href="#i-mic" x="52" y="48" width="28" height="28" color="#2e1d00"/>
+  <text x="112" y="62" font-size="32" font-weight="800" fill="#eef4f1" letter-spacing="-.5">ClassVoice</text>
+  <text x="114" y="90" font-size="16" fill="#a9bfb7">A teacher's day: speak once, every register fills itself</text>
+  <g font-size="14" font-weight="700" fill="#f7b445" text-anchor="middle">
+    <rect x="864" y="44" width="96" height="34" rx="17" fill="none" stroke="#f4a21d" stroke-opacity=".7"/>
+    <text x="912" y="66">English</text>
+    <rect x="972" y="44" width="80" height="34" rx="17" fill="none" stroke="#f4a21d" stroke-opacity=".7"/>
+    <text x="1012" y="66">हिंदी</text>
+    <rect x="1064" y="44" width="96" height="34" rx="17" fill="none" stroke="#f4a21d" stroke-opacity=".7"/>
+    <text x="1112" y="66">मराठी</text>
+  </g>
+
+  <!-- section: core loop -->
+  <text x="40" y="164" font-size="12.5" font-weight="800" fill="#c27403" letter-spacing="2.2">THE CORE LOOP · EVERY RECORD</text>
+
+  <!-- flow arrows between cards -->
+  <g fill="none" stroke="#c27403" stroke-width="2.4" stroke-linecap="round">
+    <path class="flow" d="M242 280 H266" marker-end="url(#arrow)"/>
+    <path class="flow" d="M472 280 H496" marker-end="url(#arrow)"/>
+    <path class="flow" d="M702 280 H726" marker-end="url(#arrow)"/>
+    <path class="flow" d="M932 280 H956" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- correction loop: card 4 back to card 2 -->
+  <path class="loop" d="M830 372 C830 414, 830 416, 790 416 L410 416 C370 416, 370 414, 370 378" fill="none" stroke="#d1336b" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowRose)"/>
+  <rect x="452" y="403" width="296" height="26" rx="13" fill="#fce8ef"/>
+  <text x="600" y="421" text-anchor="middle" font-size="13" font-weight="600" fill="#a3244f">Correction? Just say it: a new draft replaces it</text>
+
+  <!-- card 1: briefing -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="180" width="202" height="192" rx="18" fill="#fff" stroke="#e7e3da"/>
+    <rect x="40" y="180" width="202" height="5" rx="2.5" fill="#f4a21d"/>
+  </g>
+  <rect x="60" y="202" width="46" height="46" rx="14" fill="#fdf1dc"/>
+  <use href="#i-sun" x="71" y="213" width="24" height="24" color="#c27403"/>
+  <text x="222" y="222" text-anchor="end" font-size="13" font-weight="800" fill="#d4cfc3">01</text>
+  <text x="60" y="280" font-size="17" font-weight="800" fill="#15201d">Morning briefing</text>
+  <g font-size="13" fill="#5d6864"><text x="60" y="304">Opens the app and hears</text><text x="60" y="322">what needs attention:</text><text x="60" y="340">missing marks, absences</text></g>
+
+  <!-- card 2: speak -->
+  <g filter="url(#shadow)">
+    <rect x="270" y="180" width="202" height="192" rx="18" fill="#fff" stroke="#e7e3da"/>
+    <rect x="270" y="180" width="202" height="5" rx="2.5" fill="#2d6be6"/>
+  </g>
+  <rect x="290" y="202" width="46" height="46" rx="14" fill="#e8effd"/>
+  <use href="#i-mic" x="301" y="213" width="24" height="24" color="#2d6be6"/>
+  <text x="452" y="222" text-anchor="end" font-size="13" font-weight="800" fill="#d4cfc3">02</text>
+  <text x="290" y="280" font-size="17" font-weight="800" fill="#15201d">Speaks naturally</text>
+  <g font-size="13" fill="#5d6864"><text x="290" y="304" font-style="italic" fill="#2d6be6">“Class 6B mein roll 4</text><text x="290" y="322" font-style="italic" fill="#2d6be6">aur 11 absent hain”</text><text x="290" y="340">or roll by roll, or roll call</text></g>
+
+  <!-- card 3: agent -->
+  <g filter="url(#shadow)">
+    <rect x="500" y="180" width="202" height="192" rx="18" fill="#fff" stroke="#e7e3da"/>
+    <rect x="500" y="180" width="202" height="5" rx="2.5" fill="#a23cb5"/>
+  </g>
+  <rect x="520" y="202" width="46" height="46" rx="14" fill="#f6e8f9"/>
+  <use href="#i-ai" x="531" y="213" width="24" height="24" color="#a23cb5"/>
+  <text x="682" y="222" text-anchor="end" font-size="13" font-weight="800" fill="#d4cfc3">03</text>
+  <text x="520" y="280" font-size="17" font-weight="800" fill="#15201d">Agent understands</text>
+  <g font-size="13" fill="#5d6864"><text x="520" y="304">LangGraph + Gemini, 19 tools</text><text x="520" y="322">checks rolls, tests, marks</text><text x="520" y="340">against the real records</text></g>
+
+  <!-- card 4: confirm -->
+  <g filter="url(#shadow)">
+    <rect x="730" y="180" width="202" height="192" rx="18" fill="#fff" stroke="#e7e3da"/>
+    <rect x="730" y="180" width="202" height="5" rx="2.5" fill="#12925f"/>
+  </g>
+  <rect x="750" y="202" width="46" height="46" rx="14" fill="#e1f4ea"/>
+  <use href="#i-check" x="761" y="213" width="24" height="24" color="#12925f"/>
+  <text x="912" y="222" text-anchor="end" font-size="13" font-weight="800" fill="#d4cfc3">04</text>
+  <text x="750" y="280" font-size="17" font-weight="800" fill="#15201d">Hears it, says “haan”</text>
+  <g font-size="13" fill="#5d6864"><text x="750" y="304">Spoken read-back + a card</text><text x="750" y="322" font-weight="700" fill="#12925f">Nothing is saved</text><text x="750" y="340" font-weight="700" fill="#12925f">without a yes</text></g>
+
+  <!-- card 5: saved -->
+  <g filter="url(#shadow)">
+    <rect x="960" y="180" width="200" height="192" rx="18" fill="#0f2b26"/>
+    <rect x="960" y="180" width="200" height="5" rx="2.5" fill="#f4a21d"/>
+  </g>
+  <rect x="980" y="202" width="46" height="46" rx="14" fill="#f4a21d"/>
+  <use href="#i-cloud" x="991" y="213" width="24" height="24" color="#2e1d00"/>
+  <text x="1140" y="222" text-anchor="end" font-size="13" font-weight="800" fill="#3d5a53">05</text>
+  <text x="980" y="280" font-size="17" font-weight="800" fill="#eef4f1">Saved everywhere</text>
+  <g font-size="13" fill="#a9bfb7"><text x="980" y="304">Register + mid-day meals</text><text x="980" y="322">School portal synced</text><text x="980" y="340">Excel / CSV ready</text></g>
+
+  <!-- section: through the day -->
+  <text x="40" y="470" font-size="12.5" font-weight="800" fill="#c27403" letter-spacing="2.2">THROUGH THE DAY · BY VOICE OR ONE TAP</text>
+
+  <g>
+    <!-- tile a -->
+    <rect x="40" y="486" width="175" height="122" rx="16" fill="#fff" stroke="#e7e3da"/>
+    <rect x="56" y="502" width="36" height="36" rx="11" fill="#2d6be6"/>
+    <use href="#i-list" x="64" y="510" width="20" height="20" color="#fff"/>
+    <text x="56" y="562" font-size="15" font-weight="800" fill="#15201d">Guided entry</text>
+    <text x="56" y="582" font-size="12" fill="#5d6864">Roll 1… Roll 2… marks</text><text x="56" y="598" font-size="12" fill="#5d6864">from answer sheets</text>
+    <!-- tile b -->
+    <rect x="229" y="486" width="175" height="122" rx="16" fill="#fff" stroke="#e7e3da"/>
+    <rect x="245" y="502" width="36" height="36" rx="11" fill="#12925f"/>
+    <use href="#i-wave" x="253" y="510" width="20" height="20" color="#fff"/>
+    <text x="245" y="562" font-size="15" font-weight="800" fill="#15201d">Roll call</text>
+    <text x="245" y="582" font-size="12" fill="#5d6864">Phone on the desk listens</text><text x="245" y="598" font-size="12" fill="#5d6864">to a normal roll call</text>
+    <!-- tile c -->
+    <rect x="418" y="486" width="175" height="122" rx="16" fill="#fff" stroke="#e7e3da"/>
+    <rect x="434" y="502" width="36" height="36" rx="11" fill="#5b8a0e"/>
+    <use href="#i-lesson" x="442" y="510" width="20" height="20" color="#fff"/>
+    <text x="434" y="562" font-size="15" font-weight="800" fill="#15201d">End of day</text>
+    <text x="434" y="582" font-size="12" fill="#5d6864">Diary, notes, reminders</text><text x="434" y="598" font-size="12" fill="#5d6864">from one minute of talk</text>
+    <!-- tile d -->
+    <rect x="607" y="486" width="175" height="122" rx="16" fill="#fff" stroke="#e7e3da"/>
+    <rect x="623" y="502" width="36" height="36" rx="11" fill="#1fa855"/>
+    <use href="#i-wa" x="631" y="510" width="20" height="20" color="#fff"/>
+    <text x="623" y="562" font-size="15" font-weight="800" fill="#15201d">Parent message</text>
+    <text x="623" y="582" font-size="12" fill="#5d6864">Absent 4 days? WhatsApp</text><text x="623" y="598" font-size="12" fill="#5d6864">in the parent's language</text>
+    <!-- tile e -->
+    <rect x="796" y="486" width="175" height="122" rx="16" fill="#fff" stroke="#e7e3da"/>
+    <rect x="812" y="502" width="36" height="36" rx="11" fill="#d1336b"/>
+    <use href="#i-cap" x="820" y="510" width="20" height="20" color="#fff"/>
+    <text x="812" y="562" font-size="15" font-weight="800" fill="#15201d">Report card</text>
+    <text x="812" y="582" font-size="12" fill="#5d6864">HPC remarks written</text><text x="812" y="598" font-size="12" fill="#5d6864">from your own notes</text>
+    <!-- tile f -->
+    <rect x="985" y="486" width="175" height="122" rx="16" fill="#fff" stroke="#e7e3da"/>
+    <rect x="1001" y="502" width="36" height="36" rx="11" fill="#a4581d"/>
+    <use href="#i-inbox" x="1009" y="510" width="20" height="20" color="#fff"/>
+    <text x="1001" y="562" font-size="15" font-weight="800" fill="#15201d">Circulars</text>
+    <text x="1001" y="582" font-size="12" fill="#5d6864">Photo of a notice → to-dos,</text><text x="1001" y="598" font-size="12" fill="#5d6864">deadlines, data reply</text>
+  </g>
+
+  <!-- outcomes band -->
+  <rect x="40" y="636" width="1120" height="118" rx="22" fill="url(#band)"/>
+  <g fill="#3d5a53"><rect x="319" y="660" width="1" height="70"/><rect x="599" y="660" width="1" height="70"/><rect x="879" y="660" width="1" height="70"/></g>
+  <g text-anchor="middle">
+    <text x="180" y="688" font-size="26" font-weight="800" fill="#f7b445">1 sentence</text>
+    <text x="180" y="712" font-size="13" fill="#c9d8d2">= attendance + meal count</text>
+    <text x="180" y="730" font-size="13" fill="#c9d8d2">+ portal entry</text>
+    <text x="460" y="688" font-size="26" font-weight="800" fill="#f7b445">3 languages</text>
+    <text x="460" y="712" font-size="13" fill="#c9d8d2">English, हिंदी, मराठी</text>
+    <text x="460" y="730" font-size="13" fill="#c9d8d2">mixed freely in one sentence</text>
+    <text x="740" y="688" font-size="26" font-weight="800" fill="#f7b445">0 records</text>
+    <text x="740" y="712" font-size="13" fill="#c9d8d2">saved without</text>
+    <text x="740" y="730" font-size="13" fill="#c9d8d2">the teacher's “yes”</text>
+    <text x="1020" y="688" font-size="26" font-weight="800" fill="#f7b445">0 names</text>
+    <text x="1020" y="712" font-size="13" fill="#c9d8d2">sent to the AI:</text>
+    <text x="1020" y="730" font-size="13" fill="#c9d8d2">privacy by design</text>
+  </g>
+
+  <text x="600" y="782" text-anchor="middle" font-size="12.5" fill="#8a948f">Works offline as an installable app · runs anywhere with one docker compose command</text>
+</svg>
