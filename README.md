@@ -79,6 +79,6 @@ API docs: http://localhost:3000/api/docs
 
 ## Demo video
 
-[![Watch the ClassVoice demo on YouTube](https://img.youtube.com/vi/RX6uaoHBr8M/hqdefault.jpg)](https://youtu.be/RX6uaoHBr8M)
+[![Watch the ClassVoice demo on YouTube](https://img.youtube.com/vi/slBBU3JoE_w/hqdefault.jpg)](https://youtu.be/slBBU3JoE_w)
 
-Watch on YouTube: https://youtu.be/RX6uaoHBr8M
+Watch on YouTube: https://youtu.be/slBBU3JoE_w
