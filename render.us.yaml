@@ -1,0 +1,34 @@
+# ClassVoice in Render's US region (Oregon), where the Gemini API accepts requests.
+# Create it with: Render > New > Blueprint > this repo > Blueprint Path: render.us.yaml
+# You are asked for GEMINI_API_KEY and SARVAM_API_KEY during setup.
+services:
+  - type: web
+    name: classvoice-us
+    runtime: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: classvoice-us-db
+          property: connectionString
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: SARVAM_TIMEOUT_SECONDS
+        value: "45"
+      - key: PORTAL_API_TOKEN
+        generateValue: true
+
+databases:
+  - name: classvoice-us-db
+    plan: free
+    region: oregon

@@ -80,6 +80,15 @@ class Settings(BaseSettings):
     portal_sync_interval_seconds: int = 5
     portal_sync_max_attempts: int = 10
 
+    # When set (e.g. https://classvoice-us.onrender.com), this instance only redirects every
+    # request there: used to keep an old address working after moving the app.
+    redirect_to: str = ""
+
+    @property
+    def redirect_target(self) -> str:
+        url = self.redirect_to.strip().rstrip("/")
+        return url if url.startswith(("https://", "http://")) else ""
+
     @field_validator("gemini_api_key", "sarvam_api_key")
     @classmethod
     def ignore_placeholders(cls, v: str) -> str:

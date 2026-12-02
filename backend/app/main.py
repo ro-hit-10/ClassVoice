@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import db, sync
@@ -24,6 +24,11 @@ PUBLIC = Path(settings.public_dir).resolve()
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    if settings.redirect_target:
+        # Redirect mode: this instance only forwards visitors to the app's new address.
+        log.info("%s redirect mode: every request goes to %s", settings.app_name, settings.redirect_target)
+        yield
+        return
     await db.init_database()
     await init_agent()
     worker = asyncio.create_task(sync.run_worker()) if settings.portal_auto_sync else None
@@ -52,6 +57,10 @@ async def unexpected_error(request: Request, exc: Exception):
 
 @app.middleware("http")
 async def headers(request: Request, call_next):
+    if settings.redirect_target and request.url.path != "/healthz":
+        # 307 keeps the method and body; temporary, so browsers don't cache it forever.
+        query = f"?{request.url.query}" if request.url.query else ""
+        return RedirectResponse(f"{settings.redirect_target}{request.url.path}{query}", status_code=307)
     response = await call_next(request)
     response.headers["Permissions-Policy"] = "microphone=(self)"
     # App files: always revalidate (cheap 304 when unchanged), so a new release never
